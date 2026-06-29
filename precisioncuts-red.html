@@ -1,0 +1,1651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Precision Cuts Barbershop — Easton, PA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:   #111111;
+      --black-2: #1C1C1C;
+      --black-3: #2A2A2A;
+      --white:   #FFFFFF;
+      --cream:   #F0E8D8;
+      --cream-2: #E8DEC8;
+      --dim-w:   #6B6560;
+      --dim-b:   #A09890;
+      --red:     #9B2020;
+      --red-lt:  #B52828;
+      --gold:    #C8A84B;
+      --gold-lt: #D4B862;
+      --bar-h:   68px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--white);
+      color: var(--black);
+      font-family: 'DM Sans', system-ui, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* ── HEADER ─────────────────────────────── */
+
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.25rem;
+      background: rgba(17,17,17,0.97);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(200,168,75,0.3);
+    }
+
+    .h-logo {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .h-logo img {
+      height: 38px;
+      width: auto;
+      display: block;
+      filter: brightness(0) invert(1);
+      object-fit: contain;
+    }
+
+    .h-book {
+      background: var(--red);
+      color: var(--white);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.5rem 1.1rem;
+      transition: background 0.15s;
+      border: 1px solid rgba(200,168,75,0.35);
+    }
+
+    .h-book:hover { background: var(--red-lt); }
+
+    /* ── HERO ───────────────────────────────── */
+
+    .hero {
+      min-height: 100svh;
+      padding: 54px 1.25rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      position: relative;
+      overflow: hidden;
+      background-image: url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1400&q=75');
+      background-size: cover;
+      background-position: center top;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 50% at 8% 88%, rgba(155,32,32,0.35) 0%, transparent 55%),
+        linear-gradient(to right, rgba(17,17,17,0.92) 0%, rgba(17,17,17,0.7) 45%, rgba(17,17,17,0.2) 100%),
+        linear-gradient(to bottom, rgba(17,17,17,0.6) 0%, transparent 25%, rgba(17,17,17,0.7) 100%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(-45deg,
+          rgba(200,168,75,0.03) 0, rgba(200,168,75,0.03) 1px,
+          transparent 0, transparent 50%),
+        repeating-linear-gradient(45deg,
+          rgba(200,168,75,0.03) 0, rgba(200,168,75,0.03) 1px,
+          transparent 0, transparent 50%);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+
+    .hero-inner { position: relative; z-index: 1; }
+
+    .hero-eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-word {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(5rem, 24vw, 15rem);
+      line-height: 0.9;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      display: block;
+      color: var(--white);
+    }
+
+    .the-cut {
+      display: block;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(to right, var(--red), var(--gold), var(--red));
+      margin: clamp(0.3rem, 1.5vw, 0.6rem) 0;
+      box-shadow: 0 0 10px rgba(155,32,32,0.5);
+    }
+
+    .hero-tagline {
+      margin-top: 1.75rem;
+      font-size: 0.88rem;
+      font-weight: 300;
+      color: var(--cream);
+      letter-spacing: 0.06em;
+      opacity: 0.8;
+    }
+
+    .hero-actions {
+      margin-top: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-fill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--red);
+      color: var(--white);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.9rem 1.75rem;
+      transition: background 0.15s;
+      white-space: nowrap;
+      border: 1px solid rgba(200,168,75,0.4);
+    }
+
+    .btn-fill:hover { background: var(--red-lt); }
+
+    .badge-walkin {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--cream);
+      border: 1px solid rgba(200,168,75,0.35);
+      padding: 0.55rem 0.9rem;
+      white-space: nowrap;
+      opacity: 0.85;
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 1.5rem;
+      right: 1.25rem;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      opacity: 0.4;
+    }
+
+    .scroll-cue span {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.55rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      writing-mode: vertical-lr;
+      color: var(--cream);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 32px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+    }
+
+    /* ── TRUST STRIP ────────────────────────── */
+
+    .trust {
+      overflow-x: auto;
+      scrollbar-width: none;
+      background: var(--red);
+      border-top: 2px solid rgba(200,168,75,0.5);
+      border-bottom: 2px solid rgba(200,168,75,0.5);
+    }
+
+    .trust::-webkit-scrollbar { display: none; }
+
+    .trust-list {
+      display: flex;
+      white-space: nowrap;
+      min-width: max-content;
+    }
+
+    .trust-item {
+      padding: 0.8rem 1.4rem;
+      font-size: 0.68rem;
+      font-family: 'DM Mono', monospace;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cream);
+      border-right: 1px solid rgba(255,255,255,0.15);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .trust-dot {
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* ── SHARED SECTION ─────────────────────── */
+
+    .sec { padding: 3.5rem 1.25rem; }
+
+    .eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.5rem;
+    }
+
+    .eyebrow-gold {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .sec-title {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(2rem, 9vw, 3.5rem);
+      line-height: 1;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+
+    /* ── SERVICES (white) ───────────────────── */
+
+    .sec-services {
+      background: var(--white);
+      border-top: 3px solid var(--red);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: rgba(0,0,0,0.08);
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .svc {
+      background: var(--white);
+      padding: 1.25rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      transition: background 0.15s, border-left-color 0.15s;
+      border-left: 3px solid transparent;
+    }
+
+    .svc:hover {
+      background: #FDF9F3;
+      border-left-color: var(--red);
+    }
+
+    .svc-name {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--black);
+      line-height: 1.25;
+    }
+
+    .svc-price {
+      font-family: 'DM Mono', monospace;
+      font-size: 1.05rem;
+      color: var(--red);
+    }
+
+    .svc-note {
+      font-size: 0.65rem;
+      color: var(--dim-w);
+      letter-spacing: 0.03em;
+    }
+
+    .services-note {
+      margin-top: 1.1rem;
+      font-size: 0.68rem;
+      color: var(--dim-w);
+    }
+
+    /* ── HOURS (black) ──────────────────────── */
+
+    .sec-hours {
+      background: var(--black);
+      color: var(--cream);
+    }
+
+    .sec-hours .sec-title { color: var(--white); }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.4rem 0.9rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 1.75rem;
+    }
+
+    .status-pill.is-open {
+      background: rgba(80,190,80,0.1);
+      color: #6DC86D;
+      border: 1px solid rgba(80,190,80,0.2);
+    }
+
+    .status-pill.is-closed {
+      background: rgba(155,32,32,0.15);
+      color: #D46D6D;
+      border: 1px solid rgba(155,32,32,0.35);
+    }
+
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; }
+
+    .is-open .status-dot {
+      background: #6DC86D;
+      animation: blink 2s ease infinite;
+    }
+
+    .is-closed .status-dot { background: #D46D6D; }
+
+    @keyframes blink {
+      0%,100% { opacity: 1; }
+      50%      { opacity: 0.3; }
+    }
+
+    .hours-tbl { width: 100%; border-collapse: collapse; }
+
+    .hours-tbl tr { border-bottom: 1px solid rgba(255,255,255,0.06); }
+
+    .hours-tbl tr.is-today td { color: var(--gold); }
+
+    .hours-tbl td {
+      padding: 0.65rem 0;
+      font-size: 0.88rem;
+      color: var(--dim-b);
+    }
+
+    .hours-tbl .tm {
+      text-align: right;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--cream);
+    }
+
+    .hours-tbl tr.is-today .tm { color: var(--gold); }
+
+    /* ── LOCATIONS (white) ──────────────────── */
+
+    .sec-locations { background: var(--white); border-top: 3px solid var(--gold); }
+
+    .locs-grid { display: grid; gap: 1rem; }
+
+    .loc-card {
+      background: var(--white);
+      border: 1px solid rgba(0,0,0,0.1);
+      padding: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .loc-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(to right, var(--red), var(--gold));
+    }
+
+    .loc-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.5rem;
+    }
+
+    .loc-name {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.5rem;
+      line-height: 1;
+      margin-bottom: 0.75rem;
+      text-transform: uppercase;
+      color: var(--black);
+    }
+
+    .loc-addr {
+      font-size: 0.88rem;
+      color: var(--dim-w);
+      line-height: 1.55;
+      margin-bottom: 1.25rem;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 1px solid rgba(155,32,32,0.4);
+      color: var(--red);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.6rem 1.1rem;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(155,32,32,0.06);
+      border-color: var(--red);
+    }
+
+    /* ── GALLERY (black) ────────────────────── */
+
+    .sec-gallery { background: var(--black); }
+
+    .sec-gallery .sec-title { color: var(--white); }
+
+    .gallery-strip-wrap {
+      display: flex;
+      align-items: flex-end;
+      gap: 0.5rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin: 0 -1.25rem;
+      padding: 0 1.25rem 0.25rem;
+    }
+
+    .gallery-strip-wrap::-webkit-scrollbar { display: none; }
+
+    .g-item {
+      flex-shrink: 0;
+      width: 220px;
+      height: 290px;
+      overflow: hidden;
+      background: var(--black-2);
+      border: 1px solid rgba(200,168,75,0.15);
+    }
+
+    .g-item.g-tall { height: 370px; align-self: flex-end; }
+
+    .g-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+      filter: grayscale(10%) contrast(108%) brightness(0.88);
+    }
+
+    .g-item:hover img { transform: scale(1.04); filter: grayscale(0%) contrast(105%) brightness(0.95); }
+
+    @media (min-width: 768px) {
+      .gallery-strip-wrap {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        overflow: visible;
+        margin: 0;
+        padding: 0;
+        gap: 0.5rem;
+      }
+      .g-item, .g-item.g-tall { width: auto; height: 380px; align-self: auto; }
+    }
+
+    /* ── REVIEWS (cream) ────────────────────── */
+
+    .sec-reviews { background: var(--cream-2); }
+
+    .sec-reviews .sec-title { color: var(--black); }
+
+    .reviews-scroll {
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin: 0 -1.25rem;
+      padding: 0 1.25rem;
+    }
+
+    .reviews-scroll::-webkit-scrollbar { display: none; }
+
+    .reviews-row {
+      display: flex;
+      gap: 1rem;
+      min-width: max-content;
+      padding-bottom: 0.25rem;
+    }
+
+    .rev-card {
+      width: 272px;
+      flex-shrink: 0;
+      background: var(--white);
+      border: 1px solid rgba(0,0,0,0.07);
+      border-top: 2px solid var(--gold);
+      padding: 1.25rem;
+    }
+
+    .rev-stars {
+      color: var(--gold);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.8rem;
+    }
+
+    .rev-text {
+      font-size: 0.85rem;
+      color: var(--dim-w);
+      line-height: 1.7;
+      margin-bottom: 1rem;
+      font-style: italic;
+    }
+
+    .rev-name {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--black);
+    }
+
+    /* ── CTA BAND (red) ─────────────────────── */
+
+    .cta-band {
+      background: var(--red);
+      padding: 2.5rem 1.25rem;
+      text-align: center;
+      border-top: 2px solid rgba(200,168,75,0.5);
+      border-bottom: 2px solid rgba(200,168,75,0.5);
+    }
+
+    .cta-band h2 {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(2rem, 9vw, 4rem);
+      color: var(--white);
+      text-transform: uppercase;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .cta-band p {
+      font-size: 0.85rem;
+      color: rgba(240,232,216,0.75);
+      margin-bottom: 1.75rem;
+      letter-spacing: 0.04em;
+    }
+
+    .btn-dark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--black);
+      color: var(--gold);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.9rem 2rem;
+      transition: background 0.15s;
+      border: 1px solid rgba(200,168,75,0.4);
+    }
+
+    .btn-dark:hover { background: var(--black-2); }
+
+    /* ── FOOTER (black) ─────────────────────── */
+
+    footer {
+      background: var(--black);
+      border-top: 1px solid rgba(200,168,75,0.2);
+      padding: 2.5rem 1.25rem;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 2rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .f-logo img {
+      height: 50px;
+      width: auto;
+      display: block;
+      filter: brightness(0) invert(1);
+      opacity: 0.85;
+    }
+
+    .f-tag {
+      font-size: 0.72rem;
+      color: var(--dim-b);
+      letter-spacing: 0.06em;
+      margin-top: 0.3rem;
+    }
+
+    .f-phone {
+      font-family: 'DM Mono', monospace;
+      font-size: 1rem;
+      color: var(--gold);
+      text-decoration: none;
+      display: block;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+      border-top: 1px solid rgba(200,168,75,0.15);
+      padding-top: 1.5rem;
+    }
+
+    .footer-links a {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--dim-b);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .footer-links a:hover { color: var(--gold); }
+
+    .footer-copy {
+      font-size: 0.64rem;
+      color: rgba(160,152,144,0.45);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── STICKY BAR ─────────────────────────── */
+
+    .sticky-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 200;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      height: var(--bar-h);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      border-top: 2px solid rgba(200,168,75,0.4);
+      background: var(--black);
+    }
+
+    .sb-book {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: var(--red);
+      color: var(--white);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.1s;
+    }
+
+    .sb-book:active { background: var(--red-lt); }
+
+    .sb-call {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      background: var(--black-2);
+      color: var(--cream);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      border-left: 1px solid rgba(255,255,255,0.07);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .sb-call:active { background: var(--black-3); }
+
+    @media (min-width: 768px) {
+      body { padding-bottom: 0; }
+      .sticky-bar { display: none; }
+      .sec { padding: 5rem 3rem; }
+      header { padding: 0 3rem; }
+      .hero { padding: 100px 3rem 4rem; }
+      .services-grid { grid-template-columns: repeat(3, 1fr); }
+      .locs-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* ── REVEAL ─────────────────────────────── */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.in { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; }
+      * { animation: none !important; transition-duration: 0.01ms !important; }
+    }
+
+    .ico { display: inline-block; vertical-align: middle; flex-shrink: 0; }
+
+    /* ── SHOP SWITCHER TAB ─────────────────── */
+    .shop-switcher {
+      position: sticky;
+      top: 54px;
+      z-index: 90;
+      background: var(--black);
+      border-bottom: 2px solid rgba(200,168,75,0.3);
+    }
+    .shop-tabs { display: flex; }
+    .shop-tab {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1rem;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      color: rgba(160,152,144,0.7);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: color 0.15s, border-color 0.15s, background 0.15s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .shop-tab:hover { color: var(--cream); }
+    .shop-tab.active {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+      background: rgba(200,168,75,0.04);
+    }
+    .tab-num { font-size: 0.52rem; opacity: 0.45; }
+    .tab-addr { font-size: 0.54rem; opacity: 0.45; display: none; }
+    @media (min-width: 480px) { .tab-addr { display: inline; } }
+
+    /* Show/hide per-location content */
+    body[data-shop="line"]   .wilson-only { display: none !important; }
+    body[data-shop="wilson"] .line-only   { display: none !important; }
+
+    /* Dim inactive location card */
+    .loc-card { transition: opacity 0.2s; }
+    body[data-shop="wilson"] .loc-card.line-card   { opacity: 0.35; }
+    body[data-shop="line"]   .loc-card.wilson-card { opacity: 0.35; }
+
+    /* ── BARBERS ────────────────────────────── */
+
+    .sec-barbers {
+      background: var(--black);
+      border-top: 3px solid var(--red);
+    }
+
+    .sec-barbers .sec-title { color: var(--white); }
+
+    .barbers-intro {
+      font-size: 0.85rem;
+      color: var(--dim-b);
+      margin-top: -1.25rem;
+      margin-bottom: 2rem;
+      letter-spacing: 0.03em;
+    }
+
+    .barbers-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+
+    .barber-card {
+      background: var(--black-2);
+      border: 1px solid rgba(200,168,75,0.12);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s;
+    }
+
+    .barber-card:hover { border-color: rgba(200,168,75,0.35); }
+
+    .barber-photo-wrap {
+      overflow: hidden;
+      flex-shrink: 0;
+      aspect-ratio: 4/5;
+      background: var(--black-3);
+    }
+
+    .barber-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      filter: grayscale(15%) contrast(108%) brightness(0.82);
+      transition: filter 0.35s ease, transform 0.45s ease;
+    }
+
+    .barber-card:hover .barber-photo {
+      filter: grayscale(0%) contrast(105%) brightness(0.9);
+      transform: scale(1.04);
+    }
+
+    .barber-info {
+      padding: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      flex: 1;
+    }
+
+    .barber-role {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.52rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .barber-name {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 0.4rem;
+    }
+
+    .barber-book {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      background: var(--red);
+      color: var(--white);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.6rem 0.75rem;
+      transition: background 0.15s;
+      border: 1px solid rgba(200,168,75,0.22);
+      margin-top: auto;
+      white-space: nowrap;
+    }
+
+    .barber-book:hover { background: var(--red-lt); }
+
+    .barber-walkin {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(200,168,75,0.22);
+      color: var(--dim-b);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 0.6rem 0.75rem;
+      margin-top: auto;
+    }
+
+    @media (min-width: 480px) {
+      .barbers-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (min-width: 768px) {
+      .barbers-grid { grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+      .barber-name { font-size: 1.2rem; }
+      .barber-role { font-size: 0.56rem; }
+      .barber-book, .barber-walkin { font-size: 0.68rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ HEADER ══════════════════════════════════════ -->
+<header>
+  <a href="#" class="h-logo">
+    <img src="https://static.wixstatic.com/media/015ef6_ab6fa9f284944550986b79cf32ba26db~mv2.png"
+         alt="Precision Cuts Barbershop"
+         onerror="this.outerHTML='<span style=\'font-family:DM Mono,monospace;font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;color:#F0E8D8\'>PRECISION <b style=\'color:#C8A84B\'>CUTS</b></span>'">
+  </a>
+  <a href="#barbers" class="h-book">Book Now</a>
+</header>
+
+<!-- ══ HERO ════════════════════════════════════════ -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Easton, PA · Two Locations</p>
+    <span class="hero-word">Precision</span>
+    <span class="the-cut" aria-hidden="true"></span>
+    <span class="hero-word">Cuts</span>
+    <p class="hero-tagline">Where quality is a must.</p>
+    <div class="hero-actions">
+      <a href="#barbers" class="btn-fill">
+        <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Book Now
+      </a>
+      <span class="badge-walkin">Walk-ins welcome</span>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ══ TRUST STRIP ══════════════════════════════════ -->
+<div class="trust" role="list" aria-label="Key facts">
+  <div class="trust-list">
+    <div class="trust-item" role="listitem"><span class="trust-dot"></span>5-Star Rated</div>
+    <div class="trust-item" role="listitem"><span class="trust-dot"></span>2 Locations</div>
+    <div class="trust-item" role="listitem"><span class="trust-dot"></span>Walk-ins Welcome</div>
+    <div class="trust-item" role="listitem"><span class="trust-dot"></span>Open 7 Days</div>
+    <div class="trust-item" role="listitem"><span class="trust-dot"></span>Sun · 7AM Open</div>
+    <div class="trust-item" role="listitem"><span class="trust-dot"></span>(610) 504-0151</div>
+  </div>
+</div>
+
+<!-- ══ SHOP SWITCHER ════════════════════════════════ -->
+<div class="shop-switcher" id="shopSwitcher" role="tablist" aria-label="Select location">
+  <div class="shop-tabs">
+    <button class="shop-tab active" data-shop="wilson" role="tab" aria-selected="true">
+      <span class="tab-num">01</span>
+      Wilson
+      <span class="tab-addr">· 308 S 18th St</span>
+    </button>
+    <button class="shop-tab" data-shop="line" role="tab" aria-selected="false">
+      <span class="tab-num">02</span>
+      South Side
+      <span class="tab-addr">· 240 Line St</span>
+    </button>
+  </div>
+</div>
+
+<!-- ══ SERVICES ════════════════════════════════════ -->
+<section class="sec sec-services reveal" id="services">
+  <p class="eyebrow">Services</p>
+  <h2 class="sec-title">What We Do</h2>
+  <div class="services-grid">
+    <div class="svc">
+      <div class="svc-name">Men's Haircut</div>
+      <div class="svc-price">$40</div>
+      <div class="svc-note">All styles</div>
+    </div>
+    <div class="svc">
+      <div class="svc-name">Shape-Up / Line-Up</div>
+      <div class="svc-price">$35</div>
+      <div class="svc-note">Clean edges</div>
+    </div>
+    <div class="svc">
+      <div class="svc-name">Beard Trim</div>
+      <div class="svc-price">$30</div>
+      <div class="svc-note">Shape &amp; define</div>
+    </div>
+    <div class="svc">
+      <div class="svc-name">Cut + Beard Combo</div>
+      <div class="svc-price">$50</div>
+      <div class="svc-note">Full look</div>
+    </div>
+    <div class="svc">
+      <div class="svc-name">Kids' Cut</div>
+      <div class="svc-price">$33</div>
+      <div class="svc-note">12 &amp; under</div>
+    </div>
+    <div class="svc">
+      <div class="svc-name">Hot Towel Shave</div>
+      <div class="svc-price">$50</div>
+      <div class="svc-note">Classic treatment</div>
+    </div>
+  </div>
+  <p class="services-note">* Prices shown are estimates — confirm at the shop. Cash &amp; card accepted.</p>
+</section>
+
+<!-- ══ HOURS ════════════════════════════════════════ -->
+<section class="sec sec-hours reveal" id="hours">
+  <p class="eyebrow-gold">Hours</p>
+  <h2 class="sec-title">Come See Us</h2>
+
+  <!-- Wilson hours -->
+  <div class="wilson-only">
+    <div class="status-pill" id="status-pill-wilson">
+      <span class="status-dot"></span>
+      <span id="status-text-wilson">Checking hours…</span>
+    </div>
+    <table class="hours-tbl" aria-label="Wilson shop hours">
+      <tbody id="hrs-body-wilson">
+        <tr data-day="1"><td>Monday</td>    <td class="tm">10:00 AM – 6:00 PM</td></tr>
+        <tr data-day="2"><td>Tuesday</td>   <td class="tm">10:00 AM – 6:00 PM</td></tr>
+        <tr data-day="3"><td>Wednesday</td> <td class="tm">10:00 AM – 6:00 PM</td></tr>
+        <tr data-day="4"><td>Thursday</td>  <td class="tm">10:00 AM – 6:00 PM</td></tr>
+        <tr data-day="5"><td>Friday</td>    <td class="tm">10:00 AM – 6:00 PM</td></tr>
+        <tr data-day="6"><td>Saturday</td>  <td class="tm">10:00 AM – 6:00 PM</td></tr>
+        <tr data-day="0"><td>Sunday</td>    <td class="tm">7:00 AM – 3:00 PM</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Line Street hours -->
+  <div class="line-only">
+    <div class="status-pill" id="status-pill-line">
+      <span class="status-dot"></span>
+      <span id="status-text-line">Checking hours…</span>
+    </div>
+    <table class="hours-tbl" aria-label="Line Street hours">
+      <tbody id="hrs-body-line">
+        <tr data-day="1"><td>Monday</td>    <td class="tm">10:00 AM – 6:00 PM</td></tr>
+        <tr data-day="2"><td>Tuesday</td>   <td class="tm">10:00 AM – 6:00 PM</td></tr>
+        <tr data-day="3"><td>Wednesday</td> <td class="tm">10:00 AM – 6:00 PM</td></tr>
+        <tr data-day="4"><td>Thursday</td>  <td class="tm">10:00 AM – 6:00 PM</td></tr>
+        <tr data-day="5"><td>Friday</td>    <td class="tm">10:00 AM – 6:00 PM</td></tr>
+        <tr data-day="6"><td>Saturday</td>  <td class="tm">10:00 AM – 6:00 PM</td></tr>
+        <tr data-day="0"><td>Sunday</td>    <td class="tm">7:00 AM – 3:00 PM</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ══ LOCATIONS ════════════════════════════════════ -->
+<section class="sec sec-locations reveal" id="locations">
+  <p class="eyebrow">Find Us</p>
+  <h2 class="sec-title">Locations</h2>
+  <div class="locs-grid">
+    <div class="loc-card wilson-card">
+      <p class="loc-tag">Location 01</p>
+      <h3 class="loc-name">Wilson</h3>
+      <p class="loc-addr">308 S 18th St<br>Easton, PA 18042</p>
+      <div style="display:flex;gap:0.65rem;flex-wrap:wrap;">
+        <a href="https://maps.google.com/?q=308+S+18th+St,+Easton+PA+18042"
+           target="_blank" rel="noopener noreferrer" class="btn-ghost">
+          Directions
+          <svg class="ico" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <a href="#barbers" class="btn-ghost" style="border-color:rgba(155,32,32,0.5);">
+          Book This Shop
+          <svg class="ico" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="loc-card line-card">
+      <p class="loc-tag">Location 02</p>
+      <h3 class="loc-name">South Side</h3>
+      <p class="loc-addr">240 Line St<br>Easton, PA 18042</p>
+      <div style="display:flex;gap:0.65rem;flex-wrap:wrap;">
+        <a href="https://maps.google.com/?q=240+Line+St,+Easton+PA+18042"
+           target="_blank" rel="noopener noreferrer" class="btn-ghost">
+          Directions
+          <svg class="ico" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <a href="#barbers" class="btn-ghost" style="border-color:rgba(155,32,32,0.5);">
+          Book This Shop
+          <svg class="ico" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BOOK YOUR BARBER ═══════════════════════════════ -->
+<section class="sec sec-barbers reveal" id="barbers">
+  <h2 class="sec-title">Meet The Team</h2>
+  <p class="barbers-intro">Choose your barber and book directly on Booksy.</p>
+
+  <!-- Wilson barbers -->
+  <div class="wilson-only">
+  <p class="eyebrow-gold" style="margin-bottom:1.25rem;">308 S 18th St · Wilson Shop</p>
+  <div class="barbers-grid">
+
+    <!-- Andy Jr. -->
+    <div class="barber-card">
+      <div class="barber-photo-wrap">
+        <img class="barber-photo"
+          src="https://static.wixstatic.com/media/015ef6_534ca987bc83444a8e5e28b582986197~mv2.png"
+          alt="Andy Jr. — Manager" loading="lazy"
+          onerror="this.closest('.barber-photo-wrap').style.display='none'">
+      </div>
+      <div class="barber-info">
+        <p class="barber-role">Manager</p>
+        <h3 class="barber-name">Andy Jr.</h3>
+        <a href="https://lhkw.app.link/CqjAh8qJbib?_p=c61029c49f1c65f2e2038ffcec&_i=akOOhfRl3oakeC2YDf8idyMZbLSfVt1q7j2k%2F40xKmbOB%2Bqw5CXaZEH5OxVfyZl7"
+           target="_blank" rel="noopener noreferrer" class="barber-book">
+          <svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Book Now
+        </a>
+      </div>
+    </div>
+
+    <!-- Eddie -->
+    <div class="barber-card">
+      <div class="barber-photo-wrap">
+        <img class="barber-photo"
+          src="https://static.wixstatic.com/media/015ef6_a2cf9bd618124b038abfb104ece662f8~mv2.png"
+          alt="Eddie — Barber" loading="lazy"
+          onerror="this.closest('.barber-photo-wrap').style.display='none'">
+      </div>
+      <div class="barber-info">
+        <p class="barber-role">Barber</p>
+        <h3 class="barber-name">Eddie</h3>
+        <a href="https://booksy.com/en-us/129557_eddie_barber-shop_34284_easton?do=invite&_branch_match_id=1287969357532247940&utm_medium=merchant_customer_invite&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXT07J0UvKz88urtRLzs%2FVd4uoSjMPNfMJikqyrytKTUstKsrMS49PKsovL04tsnXOKMrPTQUAA%2BfQRjwAAAA%3D"
+           target="_blank" rel="noopener noreferrer" class="barber-book">
+          <svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Book Now
+        </a>
+      </div>
+    </div>
+
+    <!-- Jah -->
+    <div class="barber-card">
+      <div class="barber-photo-wrap">
+        <img class="barber-photo"
+          src="https://static.wixstatic.com/media/015ef6_b22336486ba54a5e91759c1129416525~mv2.jpeg"
+          alt="Jah — Barber" loading="lazy"
+          onerror="this.closest('.barber-photo-wrap').style.display='none'">
+      </div>
+      <div class="barber-info">
+        <p class="barber-role">Barber</p>
+        <h3 class="barber-name">Jah</h3>
+        <a href="http://jahclipperhands.booksy.com/a/"
+           target="_blank" rel="noopener noreferrer" class="barber-book">
+          <svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Book Now
+        </a>
+      </div>
+    </div>
+
+    <!-- TJ 2 Sharp -->
+    <div class="barber-card">
+      <div class="barber-photo-wrap">
+        <img class="barber-photo"
+          src="https://static.wixstatic.com/media/015ef6_3c4923d0a23a43d990e00ec4419ff385~mv2.jpg"
+          alt="TJ 2 Sharp — Barber" loading="lazy"
+          onerror="this.closest('.barber-photo-wrap').style.display='none'">
+      </div>
+      <div class="barber-info">
+        <p class="barber-role">Barber</p>
+        <h3 class="barber-name">TJ 2 Sharp</h3>
+        <a href="https://booksy.com/en-us/dl/show-business/1330366"
+           target="_blank" rel="noopener noreferrer" class="barber-book">
+          <svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Book Now
+        </a>
+      </div>
+    </div>
+
+    <!-- CHito -->
+    <div class="barber-card">
+      <div class="barber-photo-wrap">
+        <img class="barber-photo"
+          src="https://static.wixstatic.com/media/015ef6_39240c1727b84f90a253a9e86d8e23f3~mv2.png"
+          alt="CHito — Barber" loading="lazy"
+          onerror="this.closest('.barber-photo-wrap').style.display='none'">
+      </div>
+      <div class="barber-info">
+        <p class="barber-role">Barber</p>
+        <h3 class="barber-name">CHito</h3>
+        <a href="https://booksy.com/en-us/225140_precision-cuts-barbershop_barber-shop_34284_easton?_invite=1"
+           target="_blank" rel="noopener noreferrer" class="barber-book">
+          <svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Book Now
+        </a>
+      </div>
+    </div>
+
+    <!-- borii barber -->
+    <div class="barber-card">
+      <div class="barber-photo-wrap">
+        <img class="barber-photo"
+          src="https://static.wixstatic.com/media/015ef6_e860abbdd72d45e4ac87d6c6ccf47655~mv2.jpeg"
+          alt="Borii — Barber" loading="lazy"
+          onerror="this.closest('.barber-photo-wrap').style.display='none'">
+      </div>
+      <div class="barber-info">
+        <p class="barber-role">Barber</p>
+        <h3 class="barber-name">Borii</h3>
+        <a href="http://boriibarber.booksy.com/a/"
+           target="_blank" rel="noopener noreferrer" class="barber-book">
+          <svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Book Now
+        </a>
+      </div>
+    </div>
+
+    <!-- Sandy -->
+    <div class="barber-card">
+      <div class="barber-photo-wrap">
+        <img class="barber-photo"
+          src="https://static.wixstatic.com/media/015ef6_0d87320272e34a4ea4abf05d539368f2~mv2.jpg"
+          alt="Sandy — Hair Stylist" loading="lazy"
+          onerror="this.closest('.barber-photo-wrap').style.display='none'">
+      </div>
+      <div class="barber-info">
+        <p class="barber-role">Hair Stylist</p>
+        <h3 class="barber-name">Sandy</h3>
+        <a href="https://booksy.com/en-us/dl/show-business/1772549"
+           target="_blank" rel="noopener noreferrer" class="barber-book">
+          <svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Book Now
+        </a>
+      </div>
+    </div>
+
+    <!-- Madii -->
+    <div class="barber-card">
+      <div class="barber-photo-wrap">
+        <img class="barber-photo"
+          src="https://static.wixstatic.com/media/015ef6_c44e552092eb4e8fb80794ba506fb74b~mv2.jpeg"
+          alt="Madii — Lash Tech" loading="lazy"
+          onerror="this.closest('.barber-photo-wrap').style.display='none'">
+      </div>
+      <div class="barber-info">
+        <p class="barber-role">Lash Tech</p>
+        <h3 class="barber-name">Madii</h3>
+        <a href="http://madiilashedit.booksy.com/a/"
+           target="_blank" rel="noopener noreferrer" class="barber-book">
+          <svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Book Now
+        </a>
+      </div>
+    </div>
+
+    <!-- Bebo — walk-in only -->
+    <div class="barber-card">
+      <div class="barber-photo-wrap">
+        <img class="barber-photo"
+          src="https://static.wixstatic.com/media/015ef6_76c229beec664a499d0ad08c9e4dca05~mv2.jpeg"
+          alt="Bebo — Barber" loading="lazy"
+          onerror="this.closest('.barber-photo-wrap').style.display='none'">
+      </div>
+      <div class="barber-info">
+        <p class="barber-role">Barber</p>
+        <h3 class="barber-name">Bebo</h3>
+        <span class="barber-walkin">Walk-In Only</span>
+      </div>
+    </div>
+
+  </div><!-- /barbers-grid wilson -->
+  </div><!-- /wilson-only -->
+
+  <!-- South Side barbers -->
+  <div class="line-only">
+  <p class="eyebrow-gold" style="margin-bottom:1.25rem;">240 Line St · South Side Shop</p>
+  <div class="barbers-grid">
+
+    <!-- Andy Sr. -->
+    <div class="barber-card">
+      <div class="barber-photo-wrap">
+        <img class="barber-photo"
+          src="https://static.wixstatic.com/media/015ef6_71cb3cc36583492091ccc205981ba6df~mv2.jpg/v1/crop/x_0,y_247,w_1365,h_1535/fill/w_287,h_323,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/IMG_1497_JPG.jpg"
+          alt="Andy Sr. — Owner" loading="lazy"
+          onerror="this.closest('.barber-photo-wrap').style.display='none'">
+      </div>
+      <div class="barber-info">
+        <p class="barber-role">Owner</p>
+        <h3 class="barber-name">Andy Sr.</h3>
+        <a href="http://precisioncutsbarbershop.booksy.net"
+           target="_blank" rel="noopener noreferrer" class="barber-book">
+          <svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Book Now
+        </a>
+      </div>
+    </div>
+
+    <!-- Joseph -->
+    <div class="barber-card">
+      <div class="barber-photo-wrap">
+        <img class="barber-photo"
+          src="https://static.wixstatic.com/media/015ef6_6effed7168fc4131a5389332520c3471~mv2.jpeg/v1/fill/w_287,h_323,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/IMG_1915.jpeg"
+          alt="Joseph — Manager" loading="lazy"
+          onerror="this.closest('.barber-photo-wrap').style.display='none'">
+      </div>
+      <div class="barber-info">
+        <p class="barber-role">Manager</p>
+        <h3 class="barber-name">Joseph</h3>
+        <a href="http://josephthebarber71.booksy.com"
+           target="_blank" rel="noopener noreferrer" class="barber-book">
+          <svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Book Now
+        </a>
+      </div>
+    </div>
+
+    <!-- Andres -->
+    <div class="barber-card">
+      <div class="barber-photo-wrap">
+        <img class="barber-photo"
+          src="https://static.wixstatic.com/media/015ef6_64a6841a39914bccacaae5912a61d09c~mv2.jpeg/v1/fill/w_287,h_323,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/IMG_1927.jpeg"
+          alt="Andres — Manager" loading="lazy"
+          onerror="this.closest('.barber-photo-wrap').style.display='none'">
+      </div>
+      <div class="barber-info">
+        <p class="barber-role">Manager</p>
+        <h3 class="barber-name">Andres</h3>
+        <a href="http://barber8522.booksy.com"
+           target="_blank" rel="noopener noreferrer" class="barber-book">
+          <svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Book Now
+        </a>
+      </div>
+    </div>
+
+    <!-- Derom -->
+    <div class="barber-card">
+      <div class="barber-photo-wrap">
+        <img class="barber-photo"
+          src="https://static.wixstatic.com/media/015ef6_1f5df211bcce4e43829d8c8151f31924~mv2.jpeg/v1/fill/w_287,h_323,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/IMG_2097.jpeg"
+          alt="Derom — Barber" loading="lazy"
+          onerror="this.closest('.barber-photo-wrap').style.display='none'">
+      </div>
+      <div class="barber-info">
+        <p class="barber-role">Barber</p>
+        <h3 class="barber-name">Derom</h3>
+        <a href="https://booksy.com/en-us/1225857_chinothebarber_barber-shop_34284_easton"
+           target="_blank" rel="noopener noreferrer" class="barber-book">
+          <svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Book Now
+        </a>
+      </div>
+    </div>
+
+    <!-- Jorge -->
+    <div class="barber-card">
+      <div class="barber-photo-wrap">
+        <img class="barber-photo"
+          src="https://static.wixstatic.com/media/015ef6_7f8ca5bd9f5245ffa5f4b6827463aaf4~mv2.jpeg/v1/crop/x_0,y_148,w_1312,h_1477/fill/w_287,h_323,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/IMG_2028.jpeg"
+          alt="Jorge — Barber" loading="lazy"
+          onerror="this.closest('.barber-photo-wrap').style.display='none'">
+      </div>
+      <div class="barber-info">
+        <p class="barber-role">Barber</p>
+        <h3 class="barber-name">Jorge</h3>
+        <a href="https://booksy.com/en-us/dl/show-business/1743054"
+           target="_blank" rel="noopener noreferrer" class="barber-book">
+          <svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Book Now
+        </a>
+      </div>
+    </div>
+
+    <!-- AJ -->
+    <div class="barber-card">
+      <div class="barber-photo-wrap">
+        <img class="barber-photo"
+          src="https://static.wixstatic.com/media/015ef6_24fd6d5f5a05438183ae590c49979462~mv2.jpeg/v1/fill/w_287,h_323,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/IMG_1928.jpeg"
+          alt="AJ — Barber" loading="lazy"
+          onerror="this.closest('.barber-photo-wrap').style.display='none'">
+      </div>
+      <div class="barber-info">
+        <p class="barber-role">Barber</p>
+        <h3 class="barber-name">AJ</h3>
+        <a href="https://app.thecut.co/barbers/aclipperhandz/"
+           target="_blank" rel="noopener noreferrer" class="barber-book">
+          <svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Book Now
+        </a>
+      </div>
+    </div>
+
+    <!-- Laney -->
+    <div class="barber-card">
+      <div class="barber-photo-wrap">
+        <img class="barber-photo"
+          src="https://static.wixstatic.com/media/015ef6_7a524a85c79d45f39b4939640ba3dcfe~mv2.jpg/v1/crop/x_0,y_256,w_1365,h_1536/fill/w_287,h_323,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/IMG_1755_JPG.jpg"
+          alt="Laney — Barber" loading="lazy"
+          onerror="this.closest('.barber-photo-wrap').style.display='none'">
+      </div>
+      <div class="barber-info">
+        <p class="barber-role">Barber</p>
+        <h3 class="barber-name">Laney</h3>
+        <a href="http://precisioncutsbarberhsop2.booksy.com/i/"
+           target="_blank" rel="noopener noreferrer" class="barber-book">
+          <svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Book Now
+        </a>
+      </div>
+    </div>
+
+    <!-- Danny -->
+    <div class="barber-card">
+      <div class="barber-photo-wrap">
+        <img class="barber-photo"
+          src="https://static.wixstatic.com/media/015ef6_97584034e1b144359b29ecc507fa5b81~mv2.jpeg/v1/crop/x_0,y_110,w_1320,h_1486/fill/w_287,h_323,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/IMG_2031.jpeg"
+          alt="Danny — Barber" loading="lazy"
+          onerror="this.closest('.barber-photo-wrap').style.display='none'">
+      </div>
+      <div class="barber-info">
+        <p class="barber-role">Barber</p>
+        <h3 class="barber-name">Danny</h3>
+        <a href="http://dannyprecision2.booksy.com/a/"
+           target="_blank" rel="noopener noreferrer" class="barber-book">
+          <svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Book Now
+        </a>
+      </div>
+    </div>
+
+  </div><!-- /barbers-grid south side -->
+  </div><!-- /line-only -->
+
+</section>
+
+<!-- ══ REVIEWS ══════════════════════════════════════ -->
+<section class="sec sec-reviews reveal" id="reviews">
+  <p class="eyebrow">Reviews</p>
+  <h2 class="sec-title">What They Say</h2>
+  <div class="reviews-scroll">
+    <div class="reviews-row">
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">"Best barber in Easton, hands down. My fade is always on point and they never rush. Been coming here for 2 years straight."</p>
+        <p class="rev-name">Marcus T. · Google</p>
+      </div>
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">"Brought my son for his first real cut. The guys were so patient with him. Perfect lineup, zero complaints. We'll be back every month."</p>
+        <p class="rev-name">Diane R. · Google</p>
+      </div>
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">"Walked in, no appointment, no wait. Got a clean lineup and shape-up. Exactly what the name promises — precision."</p>
+        <p class="rev-name">Jerome K. · Google</p>
+      </div>
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">"These guys are serious about their craft. Clean shop, great vibes, and my fade was flawless. Worth every dollar."</p>
+        <p class="rev-name">Anthony M. · Google</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BOOK CTA BAND ════════════════════════════════ -->
+<section class="cta-band reveal" id="book">
+  <h2>Ready?</h2>
+  <p>Pick your barber above — or call to book and walk right in.</p>
+  <div style="display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap;">
+    <a href="#barbers" class="btn-dark">
+      <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Choose Your Barber
+    </a>
+    <a href="tel:+16105040151" class="btn-dark" style="background:transparent;border-color:rgba(200,168,75,0.5);color:var(--cream);">
+      <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.18 2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006.91 6.91l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+      (610) 504-0151
+    </a>
+  </div>
+</section>
+
+<!-- ══ FOOTER ════════════════════════════════════════ -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="f-logo">
+        <img src="https://static.wixstatic.com/media/015ef6_ab6fa9f284944550986b79cf32ba26db~mv2.png"
+             alt="Precision Cuts Barbershop"
+             onerror="this.outerHTML='<span style=\'font-family:Anton,sans-serif;font-size:1.6rem;text-transform:uppercase;color:#F0E8D8\'>Precision Cuts</span>'">
+      </div>
+      <div class="f-tag">Where quality is a must.</div>
+    </div>
+    <a href="tel:+16105040151" class="f-phone">(610) 504-0151</a>
+  </div>
+  <nav class="footer-links" aria-label="Footer navigation">
+    <a href="#services">Services</a>
+    <a href="#hours">Hours</a>
+    <a href="#locations">Locations</a>
+    <a href="#barbers">Book</a>
+    <a href="#reviews">Reviews</a>
+    <a href="tel:+16105040151">Call</a>
+  </nav>
+  <p class="footer-copy">© 2026 Precision Cuts Barbershop · Easton, PA · Two locations</p>
+</footer>
+
+<!-- ══ STICKY BOTTOM BAR ════════════════════════════ -->
+<nav class="sticky-bar" aria-label="Quick actions">
+  <a href="#barbers" class="sb-book">
+    <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    Book Now
+  </a>
+  <a href="tel:+16105040151" class="sb-call">
+    <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.18 2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006.91 6.91l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+    (610) 504-0151
+  </a>
+</nav>
+
+<script>
+(function () {
+
+  /* ── SHOP DATA ── */
+  var SHOPS = {
+    wilson: {
+      pillId: 'status-pill-wilson',
+      textId: 'status-text-wilson',
+      bodyId: 'hrs-body-wilson',
+      // [openHour, closeHour] per day 0=Sun
+      hours: [[7,15],[10,18],[10,18],[10,18],[10,18],[10,18],[10,18]]
+    },
+    line: {
+      pillId: 'status-pill-line',
+      textId: 'status-text-line',
+      bodyId: 'hrs-body-line',
+      hours: [[7,15],[10,18],[10,18],[10,18],[10,18],[10,18],[10,18]]
+    }
+  };
+
+  function checkStatus(shopKey) {
+    var shop = SHOPS[shopKey];
+    var now  = new Date();
+    var day  = now.getDay();
+    var mins = now.getHours() * 60 + now.getMinutes();
+    var h    = shop.hours[day];
+    var open = h[0] > 0 && mins >= h[0] * 60 && mins < h[1] * 60;
+
+    var pill = document.getElementById(shop.pillId);
+    var txt  = document.getElementById(shop.textId);
+    if (!pill) return;
+
+    if (open) {
+      pill.className = 'status-pill is-open';
+      var ch = h[1]; var cs = (ch > 12 ? ch - 12 : ch) + ':00 ' + (ch >= 12 ? 'PM' : 'AM');
+      txt.textContent = 'Open Now · Closes ' + cs;
+    } else {
+      pill.className = 'status-pill is-closed';
+      var nd = (day + 1) % 7; var nh = SHOPS[shopKey].hours[nd];
+      var ns = (nh[0] > 12 ? nh[0] - 12 : nh[0]) + ':00 ' + (nh[0] >= 12 ? 'PM' : 'AM');
+      txt.textContent = h[0] === 0 ? 'Closed Today' : 'Closed · Opens ' + ns + ' Tomorrow';
+    }
+
+    document.querySelectorAll('#' + shop.bodyId + ' tr').forEach(function (row) {
+      row.classList.toggle('is-today', parseInt(row.dataset.day) === day);
+    });
+  }
+
+  checkStatus('wilson');
+  checkStatus('line');
+
+  /* ── SHOP TAB SWITCHING ── */
+  document.body.setAttribute('data-shop', 'wilson');
+
+  document.querySelectorAll('.shop-tab').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var shop = this.dataset.shop;
+      document.body.setAttribute('data-shop', shop);
+      document.querySelectorAll('.shop-tab').forEach(function (b) {
+        b.classList.toggle('active', b.dataset.shop === shop);
+        b.setAttribute('aria-selected', b.dataset.shop === shop ? 'true' : 'false');
+      });
+    });
+  });
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.07 });
+
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+
+  var hdr = document.querySelector('header');
+  window.addEventListener('scroll', function () {
+    hdr.style.boxShadow = window.scrollY > 10 ? '0 2px 20px rgba(0,0,0,0.6)' : 'none';
+  }, { passive: true });
+})();
+</script>
+
+</body>
+</html>
